@@ -4,7 +4,8 @@ zuplo: false
 ---
 
 [Pages](https://developers.cloudflare.com/pages) is a low configuration way of publishing your
-documentation.
+documentation. To deploy on Cloudflare Workers with Static Assets instead, see the
+[Cloudflare Workers](/docs/deploy/cloudflare-workers) guide.
 
 ## Prerequisites
 

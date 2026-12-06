@@ -20,6 +20,16 @@ npm run build
 Once complete, you will see a new `dist` folder in the root of your project that includes the files
 you need to upload.
 
+## Deployment guides
+
+- [Zuplo](/docs/deploy/zuplo)
+- [Cloudflare Workers](/docs/deploy/cloudflare-workers)
+- [Cloudflare Pages](/docs/deploy/cloudflare-pages)
+- [GitHub Pages](/docs/deploy/github-pages)
+- [Vercel](/docs/deploy/vercel)
+- [Apache & Nginx](/docs/deploy/apache-nginx)
+- [Upload/FTP](/docs/deploy/direct-upload)
+
 ## Markdown content negotiation
 
 When [`publishMarkdown`](/docs/configuration/docs#publishmarkdown) is enabled, the static build also
