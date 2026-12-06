@@ -102,10 +102,10 @@ bar or following an external link), the exact response depends on your deploymen
   returns an HTTP **301 (Moved Permanently)** with a `Location` header, so browsers and search
   engines see a true permanent redirect.
 - **SSR deployments**: the server returns a real HTTP 301 from the router loader.
-- **Other static hosts** (Netlify, Cloudflare Pages, GitHub Pages, S3, nginx, etc.): Zudoku
-  prerenders each redirect source path as a small HTML file containing a JavaScript redirect. The
-  file is served with a 200 response and the browser follows the redirect once the script runs.
-  JavaScript must be enabled for the redirect to fire.
+- **Other static hosts** (Netlify, Cloudflare Workers, Cloudflare Pages, GitHub Pages, S3, nginx,
+  etc.): Zudoku prerenders each redirect source path as a small HTML file containing a JavaScript
+  redirect. The file is served with a 200 response and the browser follows the redirect once the
+  script runs. JavaScript must be enabled for the redirect to fire.
 
 ### Client-side behavior
 

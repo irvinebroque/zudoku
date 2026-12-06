@@ -144,6 +144,7 @@ export const docs: Navigation = [
     link: "docs/deployment",
     items: [
       "docs/deploy/zuplo",
+      "docs/deploy/cloudflare-workers",
       "docs/deploy/cloudflare-pages",
       "docs/deploy/github-pages",
       "docs/deploy/vercel",
