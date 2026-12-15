@@ -16,10 +16,10 @@ To deploy your site to Cloudflare Workers you will need:
 - Node.js (latest LTS or active release)
 - The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/)
 
-Install `cf` globally (or invoke it with `npx cf`):
+Install `cf` globally (or invoke it with `npx cf@latest`):
 
 ```bash
-npm install --global cf
+npm install --global cf@latest
 ```
 
 ## Deploy with the Cloudflare CLI
@@ -36,34 +36,27 @@ Then run `cf init .` in your project root to automatically detect `dist` and set
 cf init .
 ```
 
-`cf init .` detects the built static site, installs `cf` and its build tooling as dev dependencies,
+`cf init .` detects the built static site, installs `cf` as a dev dependency,
 adds a `deploy` script to `package.json`, and generates
 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
-Preview the built site locally in the Workers runtime:
+Preview the built site locally with Zudoku:
 
 ```bash
-cf dev
+npx zudoku preview
 ```
 
 Sign in and deploy to Cloudflare:
 
 ```bash
 cf auth login
-cf deploy
-```
-
-Because Zudoku builds static HTML files into `dist`, run `npm run build` before `cf deploy` whenever
-your documentation changes (or update your `deploy` script in `package.json` to
-`"npm run build && cf deploy"`).
-
-You can also deploy the built output directory directly in one command without a separate setup
-step:
-
-```bash
-npm run build
 cf deploy ./dist
 ```
+
+Because Zudoku builds static HTML files into `dist`, run `npm run build` before `cf deploy ./dist`
+whenever your documentation changes (or update your `deploy` script in `package.json` to
+`"npm run build && cf deploy ./dist"`). If you don't need custom Worker settings, you can skip
+`cf init .` and deploy the built directory directly.
 
 When `cloudflare.config.ts` is present, `cf deploy ./dist` applies its Worker name and `assets`
 settings. Otherwise, it names the Worker after the `name` field in `package.json`.
@@ -95,8 +88,8 @@ export default defineConfig({
 Avoid setting `notFoundHandling: "single-page-application"` for Zudoku static sites, as falling back
 unknown paths to `index.html` returns HTTP `200` (a soft 404) instead of `404`.
 
-> Note: `cloudflare.config.ts` is loaded as an ES module and requires `"type": "module"` in
-> `package.json` (which `create-zudoku` sets by default).
+> Note: Set `"type": "module"` in `package.json` (the default for `create-zudoku`) so Node.js
+> loads `cloudflare.config.ts` as an ES module without warnings.
 
 ## Git integration with Workers Builds
 
@@ -109,8 +102,8 @@ and deploy your documentation whenever you push to GitHub or GitLab:
    GitHub or GitLab repository.
 3. Configure the build settings:
    - **Build command**: `npm run build`
-   - **Deploy command**: `npx cf deploy` (or `npx cf deploy ./dist`)
-   - **Preview command** _(optional)_: `npx cf previews deploy` (or `npx cf previews deploy ./dist`)
+   - **Deploy command**: `npx cf deploy ./dist`
+   - **Preview command** _(optional)_: `npx cf previews deploy ./dist`
 4. Select **Save and Deploy**.
 
 Make sure the Worker name in the Cloudflare dashboard matches `worker.name` in
@@ -135,12 +128,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
@@ -165,5 +158,6 @@ inaccurate dates for pages that have not changed recently:
 - **Workers Builds**: prefix your build command to fetch full history before building:
 
 ```bash
-git fetch --unshallow && npm run build
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi
+npm run build
 ```
